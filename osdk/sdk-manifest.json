@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-oil-shipping-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiOilShipping",
+  "ontologySha256": "8290595e4a0d1625bc0c0138470e8b82471ad22ebeb6dd35f3542f0f47467c35",
+  "ontologyMetadataSha256": "96bbec164ac9ae2a8e3604c84aa36dbb50aca0a5f66144bbc63de6608fd56065",
+  "sdkTreeSha256": "d5af8ffb26fb8fb84b9c8f6170fa117afa9c05194f5da76ff5e013cae1a0fa40",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "6ca7eca2e46776b2716c4273c9855c750227a3e70f29896f1faf3681f11302bb"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "e7461cbcf9131be061b67da4842be8ff59975daf72cd4c2a402ce57ee7e2f309"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "43345be2bd433b9a13d1c2708e00d5b48deea9eee0702d693566432e270054b6"
+    },
+    {
+      "path": "sdk/ontology/actions/declareTankerVessel.ts",
+      "sha256": "2366ed124d15aa74e2c0f24232bbc9b4686e7f1d2ec6b76fed4e1bc00dd8273f"
+    },
+    {
+      "path": "sdk/ontology/actions/evaluateMurakumoGate.ts",
+      "sha256": "c7a9ee9ff5e57a03109d90d95cc0dfee41a4129f908b140f8d9abbee016832f7"
+    },
+    {
+      "path": "sdk/ontology/actions/flagStraitExposure.ts",
+      "sha256": "9ee33b837a34fd1a30b1ca2c2155c6fc30aa91cb95d156f4f7ff87b8b874b68e"
+    },
+    {
+      "path": "sdk/ontology/actions/recordStsTransfer.ts",
+      "sha256": "10744e471cdf7a66575a17daa7d63bd69cb5b456fe9f18493c1bea77bc641618"
+    },
+    {
+      "path": "sdk/ontology/actions/registerActorDescriptor.ts",
+      "sha256": "b14696bb9850e72484464bcb29609ac7e110deb91c54a65fdd0a10ab815bae42"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "7c4f873905e73d5aac09c086704e0958c888a193ea1c8f8bbf2b240566ab6877"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "2bf526d8f0874537c76b6ad75363d7ae1fa67e531f20146021b2861457f44909"
+    },
+    {
+      "path": "sdk/ontology/objects/ActorDescriptor.ts",
+      "sha256": "1f2593b389d9b22aaeb4830074b2349bad035cb648164d64334528b3b4ee6895"
+    },
+    {
+      "path": "sdk/ontology/objects/MurakumoGate.ts",
+      "sha256": "be6c82cb29253c3931d75779c2cd11acc853f72fe22e47618bb3d174fc2d88d9"
+    },
+    {
+      "path": "sdk/ontology/objects/ShippingRoute.ts",
+      "sha256": "9ee22f8776b7995d6516fdd820c8db00db1b3bb5651d925024533d1107ff99ce"
+    },
+    {
+      "path": "sdk/ontology/objects/StraitExposure.ts",
+      "sha256": "32e263c55a32d5fd9b8ac7d63070a4029066bcda3a9e7dfd8cb9ab7d408789d3"
+    },
+    {
+      "path": "sdk/ontology/objects/StsTransfer.ts",
+      "sha256": "2376d7afc926f837fcdbcef9ec3a43586212d63cdc716b4bad84690cdb5990ba"
+    },
+    {
+      "path": "sdk/ontology/objects/TankerVessel.ts",
+      "sha256": "081257a188176dcb72cb9fd68056cd3136a1df48a9572352fa4844caf64dea6a"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
