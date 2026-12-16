@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { StraitExposure } from './StraitExposure.js';
 import type { ActorDescriptor } from './ActorDescriptor.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -17,35 +18,52 @@ import type {
 
 export namespace MurakumoGate {
   export type PropertyKeys =
+    | 'admissionGranted'
+    | 'attestationCount'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'currentAttestations'
     | 'egressPermitted'
     | 'entityId'
+    | 'evaluatedAt'
     | 'executionMode'
+    | 'gateId'
     | 'governanceStatus'
-    | 'isGateOpen'
-    | 'lastEvaluatedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'requiredAttestations'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly gates: ActorDescriptor.ObjectSet;
+    readonly declaringActor: $SingleLinkAccessor<ActorDescriptor>;
+    readonly evaluatedExposures: StraitExposure.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'AdmissionGranted'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly admissionGranted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CurrentAttestations'
+     *   display name: 'AttestationCount'
      */
-    readonly currentAttestations: $PropType['integer'] | undefined;
+    readonly attestationCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -61,9 +79,21 @@ export namespace MurakumoGate {
     /**
      *   property status: active
      *
+     *   display name: 'EvaluatedAt'
+     */
+    readonly evaluatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'GateId'
+     */
+    readonly gateId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,15 +103,15 @@ export namespace MurakumoGate {
     /**
      *   property status: active
      *
-     *   display name: 'IsGateOpen'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isGateOpen: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastEvaluatedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lastEvaluatedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +160,7 @@ export interface MurakumoGate extends $ObjectTypeDefinition {
     strictProps: MurakumoGate.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MurakumoGate';
-    description: 'The deny-by-default attestation gate defined in src/oil_shipping/murakumo.kotoba. Requires 7 attestations before any effect is emitted.';
+    description: 'A deny-by-default governance gate requiring seven attestations before any effect is emitted. No successor actor has declared supersession for oil-shipping.';
     displayName: 'Murakumo Gate';
     icon: {
       type: 'blueprint';
@@ -139,13 +169,14 @@ export interface MurakumoGate extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      gates: $ObjectMetadata.Link<ActorDescriptor, true>;
+      declaringActor: $ObjectMetadata.Link<ActorDescriptor, false>;
+      evaluatedExposures: $ObjectMetadata.Link<StraitExposure, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,15 +185,27 @@ export interface MurakumoGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'AdmissionGranted'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      admissionGranted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CurrentAttestations'
+       *   display name: 'AttestationCount'
        */
-      currentAttestations: $PropertyDef<'integer', 'nullable', 'single'>;
+      attestationCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,9 +221,21 @@ export interface MurakumoGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EvaluatedAt'
+       */
+      evaluatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'GateId'
+       */
+      gateId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,15 +245,15 @@ export interface MurakumoGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsGateOpen'
+       *   display name: 'OntologyVerificationState'
        */
-      isGateOpen: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastEvaluatedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      lastEvaluatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

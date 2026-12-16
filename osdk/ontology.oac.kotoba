@@ -6,111 +6,137 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-oil-shipping")
   (:iri-base "https://itonami.cloud/ns/oil-shipping#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :oil-shipping/TankerVessel
     (:extends [:kotoba/Resource])
-    (:implements [:oil-shipping/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :oil-shipping/entityId)
-    (:required [:oil-shipping/entityId :oil-shipping/vesselName :oil-shipping/imoNumber :oil-shipping/deadweightTonnage :oil-shipping/isDarkFleet :oil-shipping/lastDeclaredAt])
-    (:invariant "MurakumoGate.isGateOpen must be false when currentAttestations < requiredAttestations")
-    (:meaning "Governance invariant enforcing that no effect is emitted unless all 7 attestations in the Murakumo gate are satisfied."))
+    (:required [:oil-shipping/entityId :oil-shipping/imoNumber :oil-shipping/vesselName :oil-shipping/deadweightTonnes :oil-shipping/cargoCapacityBbl :oil-shipping/flagState :oil-shipping/darkFleetSuspected])
+    (:invariant "A TankerVessel must have a valid imoNumber and flagState before any route assignment or STS transfer can reference it.")
+    (:meaning "governance"))
 
   (class :oil-shipping/ShippingRoute
     (:extends [:kotoba/Resource])
-    (:implements [:oil-shipping/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :oil-shipping/entityId)
-    (:required [:oil-shipping/entityId :oil-shipping/routeName :oil-shipping/originPort :oil-shipping/destinationPort :oil-shipping/straitTransits :oil-shipping/riskScore])
-    (:invariant "ActorDescriptor.hasSuccessor must be false for oil-shipping; absence of successor does not imply retirement")
-    (:meaning "Distinguishes between an actor that has no implementation (unimplemented) and one that has been formally retired (superseded by a successor)"))
+    (:required [:oil-shipping/entityId :oil-shipping/originPort :oil-shipping/destinationPort :oil-shipping/transitDays :oil-shipping/straitCount :oil-shipping/riskScore :oil-shipping/isActive])
+    (:invariant "No effect may be emitted unless attestationCount equals requiredAttestations (7). admissionGranted must be true for VALIDATE_AND_EXECUTE mod")
+    (:meaning "deny-by-default"))
 
   (class :oil-shipping/StsTransfer
     (:extends [:kotoba/Resource])
-    (:implements [:oil-shipping/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :oil-shipping/entityId)
-    (:required [:oil-shipping/entityId :oil-shipping/receivingVesselId :oil-shipping/donorVesselId :oil-shipping/transferLocation :oil-shipping/isSanctioned :oil-shipping/occurredAt])
-    (:invariant "TankerVessel.isDarkFleet must be corroborated by at least one StsTransfer with isSanctioned=true or a StraitExposure with exposureLevel=crit")
-    (:meaning "Conceptual model for identifying vessels operating outside declared AIS tracks or sanctions lists."))
+    (:required [:oil-shipping/entityId :oil-shipping/receivingVesselImo :oil-shipping/donorVesselImo :oil-shipping/transferVolumeBbl :oil-shipping/transferPositionLat :oil-shipping/transferPositionLon :oil-shipping/occurredAt])
+    (:invariant "A StraitExposure must be linked to exactly one ShippingRoute and must have a confirmed isConfirmed status before MurakumoGate evaluation pro")
+    (:meaning "risk-evaluation"))
 
   (class :oil-shipping/StraitExposure
     (:extends [:kotoba/Resource])
-    (:implements [:oil-shipping/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :oil-shipping/entityId)
-    (:required [:oil-shipping/entityId :oil-shipping/straitName :oil-shipping/vesselId :oil-shipping/transitCount :oil-shipping/exposureLevel])
-    (:invariant "ShippingRoute.originPort and destinationPort must not both resolve to refining or upstream segment ports")
-    (:meaning "Defines the boundary between the shipping segment (oil and product transport at sea) and adjacent oil-* segments (upstream, midstream, refin"))
+    (:required [:oil-shipping/entityId :oil-shipping/straitName :oil-shipping/vesselImo :oil-shipping/transitDurationHours :oil-shipping/exposureLevel :oil-shipping/detectedAt :oil-shipping/isConfirmed])
+    (:invariant "If sanctionsFlagged is true on an StsTransfer, the associated MurakumoGate must deny admission regardless of attestation count.")
+    (:meaning "compliance"))
 
   (class :oil-shipping/MurakumoGate
     (:extends [:kotoba/Resource])
-    (:implements [:oil-shipping/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :oil-shipping/entityId)
-    (:required [:oil-shipping/entityId :oil-shipping/requiredAttestations :oil-shipping/currentAttestations :oil-shipping/isGateOpen :oil-shipping/lastEvaluatedAt])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "The deny-by-default attestation gate defined in src/oil_shipping/murakumo.kotoba. Requires 7 attestations before any effect is emitted."))
+    (:required [:oil-shipping/entityId :oil-shipping/gateId :oil-shipping/attestationCount :oil-shipping/requiredAttestations :oil-shipping/admissionGranted :oil-shipping/evaluatedAt])
+    (:invariant "supersededBy must be null for oil-shipping; no successor actor has declared supersedes for this segment. Unimplemented is not equivalent to")
+    (:meaning "lifecycle"))
 
   (class :oil-shipping/ActorDescriptor
     (:extends [:kotoba/Resource])
-    (:implements [:oil-shipping/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :oil-shipping/entityId)
-    (:required [:oil-shipping/entityId :oil-shipping/actorId :oil-shipping/manifestSizeBytes :oil-shipping/hasSuccessor :oil-shipping/declaredAt])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "The actor-manifest.jsonld descriptor declaring what the oil-shipping actor names, requires, and pipelines it owns."))
+    (:required [:oil-shipping/entityId :oil-shipping/actorId :oil-shipping/actorName :oil-shipping/segment :oil-shipping/supersededBy :oil-shipping/manifestDigest :oil-shipping/didDocument])
+    (:invariant "riskScore on a ShippingRoute must be recalculated whenever a child StraitExposure or StsTransfer is created or updated.")
+    (:meaning "aggregation"))
 
-  (relation :oil-shipping/vesselRoutes
+  (relation :oil-shipping/vesselAssignedToRoute
     (:from :oil-shipping/TankerVessel)
     (:to :oil-shipping/ShippingRoute)
     (:foreign-key :oil-shipping/entityId))
 
-  (relation :oil-shipping/routeStraitExposures
+  (relation :oil-shipping/routeHasStraitExposure
     (:from :oil-shipping/ShippingRoute)
     (:to :oil-shipping/StraitExposure)
     (:foreign-key :oil-shipping/entityId))
 
-  (relation :oil-shipping/stsTransferVessels
-    (:from :oil-shipping/StsTransfer)
-    (:to :oil-shipping/TankerVessel)
+  (relation :oil-shipping/vesselParticipatedInTransfer
+    (:from :oil-shipping/TankerVessel)
+    (:to :oil-shipping/StsTransfer)
     (:foreign-key :oil-shipping/entityId))
 
-  (relation :oil-shipping/gateDescriptors
+  (relation :oil-shipping/gateEvaluatesExposure
     (:from :oil-shipping/MurakumoGate)
-    (:to :oil-shipping/ActorDescriptor)
+    (:to :oil-shipping/StraitExposure)
     (:foreign-key :oil-shipping/entityId))
 
-  (relation :oil-shipping/exposureVessels
-    (:from :oil-shipping/StraitExposure)
-    (:to :oil-shipping/TankerVessel)
+  (relation :oil-shipping/actorDeclaresGate
+    (:from :oil-shipping/ActorDescriptor)
+    (:to :oil-shipping/MurakumoGate)
     (:foreign-key :oil-shipping/entityId))
+
+  (cross-relation :oil-shipping/oilShippingToRepositoryAnchor
+    (:from :oil-shipping/TankerVessel)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :oil-shipping/repositoryAnchorId))
+
+  (cross-relation :oil-shipping/oilShippingToCanonicalParent
+    (:from :oil-shipping/TankerVessel)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :oil-shipping/canonicalTargetId))
 
   (action :oil-shipping/declare-tanker-vessel
     (:target :oil-shipping/TankerVessel)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Declare a new tanker vessel record in the ontology. No live AIS data is ingested; this is a descriptor-level declaration only."))
+    (:meaning "Registers a new tanker vessel record with IMO number, capacity, and flag state. No live vessel data is ingested; this is a governance declaration only."))
 
   (action :oil-shipping/evaluate-murakumo-gate
     (:target :oil-shipping/MurakumoGate)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Re-evaluate the deny-by-default gate to check whether all 7 required attestations are satisfied before allowing effects."))
-
-  (action :oil-shipping/record-sts-transfer
-    (:target :oil-shipping/StsTransfer)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Record a ship-to-ship transfer event between two tankers for sanctions and dark-fleet risk tracking."))
+    (:meaning "Evaluates whether all seven required attestations are present before granting admission. Deny-by-default: no effect is emitted unless admissionGranted is true."))
 
   (action :oil-shipping/flag-strait-exposure
     (:target :oil-shipping/StraitExposure)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Create or update a strait exposure record linking a vessel to a chokepoint transit risk."))
+    (:meaning "Records a vessel's exposure to a strategic strait with risk level and confirmation status. Triggers Murakumo gate evaluation when exposureLevel exceeds threshold."))
+
+  (action :oil-shipping/record-sts-transfer
+    (:target :oil-shipping/StsTransfer)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs a ship-to-ship transfer event between two tankers with position, volume, and sanctions flagging. Used for dark-fleet risk assessment."))
 
   (action :oil-shipping/register-actor-descriptor
     (:target :oil-shipping/ActorDescriptor)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Register or update the actor-manifest.jsonld descriptor, including successor and supersedes declarations."))
+    (:meaning "Registers the oil-shipping actor descriptor with DID, manifest digest, and segment declaration. No successor supersedes this actor; it is unimplemented, not retired."))
+
+  (action :oil-shipping/update-route-risk-score
+    (:target :oil-shipping/ShippingRoute)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Recalculates the composite risk score for a shipping route based on strait exposures and STS transfer history."))
 
 )

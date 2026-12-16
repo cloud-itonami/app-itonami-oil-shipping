@@ -4,6 +4,7 @@ export {
   flagStraitExposure,
   recordStsTransfer,
   registerActorDescriptor,
+  updateRouteRiskScore,
 } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
@@ -12,7 +13,9 @@ export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
   ActorDescriptor,
+  RepositoryAnchor,
   MurakumoGate,
+  SekaiShushuDomain,
   ShippingRoute,
   StraitExposure,
   StsTransfer,

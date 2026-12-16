@@ -2,7 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ShippingRoute } from './ShippingRoute.js';
-import type { TankerVessel } from './TankerVessel.js';
+import type { MurakumoGate } from './MurakumoGate.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,30 +18,47 @@ import type {
 
 export namespace StraitExposure {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'detectedAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'exposureLevel'
     | 'governanceStatus'
+    | 'isConfirmed'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'straitName'
-    | 'transitCount'
+    | 'transitDurationHours'
     | 'updatedAt'
     | 'validationDigest'
-    | 'vesselId';
+    | 'vesselImo';
 
   export interface Links {
-    readonly exposures: TankerVessel.ObjectSet;
-    readonly routes: $SingleLinkAccessor<ShippingRoute>;
+    readonly evaluatingGate: $SingleLinkAccessor<MurakumoGate>;
+    readonly parentRoute: $SingleLinkAccessor<ShippingRoute>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DetectedAt'
+     */
+    readonly detectedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -75,15 +92,33 @@ export namespace StraitExposure {
     /**
      *   property status: active
      *
+     *   display name: 'IsConfirmed'
+     */
+    readonly isConfirmed: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'StraitName'
      */
     readonly straitName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TransitCount'
+     *   display name: 'TransitDurationHours'
      */
-    readonly transitCount: $PropType['integer'] | undefined;
+    readonly transitDurationHours: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -99,9 +134,9 @@ export namespace StraitExposure {
     /**
      *   property status: active
      *
-     *   display name: 'VesselId'
+     *   display name: 'VesselImo'
      */
-    readonly vesselId: $PropType['string'] | undefined;
+    readonly vesselImo: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -132,8 +167,8 @@ export interface StraitExposure extends $ObjectTypeDefinition {
     strictProps: StraitExposure.StrictProps;
     requiredProps: 'entityId';
     apiName: 'StraitExposure';
-    description: "A record of a vessel's exposure to a specific strait chokepoint, used for risk aggregation.";
-    displayName: 'Strait Exposure';
+    description: "A record of a vessel's exposure to a strategic strait, used to evaluate chokepoint risk and Murakumo gate admission.";
+    displayName: 'Strait Exposure Record';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -141,14 +176,14 @@ export interface StraitExposure extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      exposures: $ObjectMetadata.Link<TankerVessel, true>;
-      routes: $ObjectMetadata.Link<ShippingRoute, false>;
+      evaluatingGate: $ObjectMetadata.Link<MurakumoGate, false>;
+      parentRoute: $ObjectMetadata.Link<ShippingRoute, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -157,9 +192,21 @@ export interface StraitExposure extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DetectedAt'
+       */
+      detectedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,15 +240,33 @@ export interface StraitExposure extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsConfirmed'
+       */
+      isConfirmed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'StraitName'
        */
       straitName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TransitCount'
+       *   display name: 'TransitDurationHours'
        */
-      transitCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      transitDurationHours: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,9 +282,9 @@ export interface StraitExposure extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VesselId'
+       *   display name: 'VesselImo'
        */
-      vesselId: $PropertyDef<'string', 'nullable', 'single'>;
+      vesselImo: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.StraitExposure';
     status: 'ACTIVE';

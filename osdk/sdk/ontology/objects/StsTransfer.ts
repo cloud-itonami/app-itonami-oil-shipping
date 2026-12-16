@@ -17,24 +17,34 @@ import type {
 
 export namespace StsTransfer {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'donorVesselId'
+    | 'donorVesselImo'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isSanctioned'
     | 'occurredAt'
-    | 'receivingVesselId'
-    | 'transferLocation'
+    | 'ontologyVerificationState'
+    | 'receivingVesselImo'
+    | 'repositoryAnchorId'
+    | 'transferPositionLat'
+    | 'transferPositionLon'
+    | 'transferVolumeBbl'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly transfers: TankerVessel.ObjectSet;
+    readonly participatingVessel: $SingleLinkAccessor<TankerVessel>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,9 +54,9 @@ export namespace StsTransfer {
     /**
      *   property status: active
      *
-     *   display name: 'DonorVesselId'
+     *   display name: 'DonorVesselImo'
      */
-    readonly donorVesselId: $PropType['string'] | undefined;
+    readonly donorVesselImo: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +84,45 @@ export namespace StsTransfer {
     /**
      *   property status: active
      *
-     *   display name: 'IsSanctioned'
-     */
-    readonly isSanctioned: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'OccurredAt'
      */
     readonly occurredAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReceivingVesselId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly receivingVesselId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TransferLocation'
+     *   display name: 'ReceivingVesselImo'
      */
-    readonly transferLocation: $PropType['string'] | undefined;
+    readonly receivingVesselImo: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TransferPositionLat'
+     */
+    readonly transferPositionLat: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TransferPositionLon'
+     */
+    readonly transferPositionLon: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TransferVolumeBbl'
+     */
+    readonly transferVolumeBbl: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -137,8 +165,8 @@ export interface StsTransfer extends $ObjectTypeDefinition {
     strictProps: StsTransfer.StrictProps;
     requiredProps: 'entityId';
     apiName: 'StsTransfer';
-    description: 'A ship-to-ship transfer event between tankers, relevant to sanctions and dark-fleet risk assessment.';
-    displayName: 'STS Transfer';
+    description: 'A record of a ship-to-ship (STS) transfer event between two tankers, used for dark-fleet and sanctions risk assessment.';
+    displayName: 'Ship-to-Ship Transfer';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +174,24 @@ export interface StsTransfer extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      transfers: $ObjectMetadata.Link<TankerVessel, true>;
+      participatingVessel: $ObjectMetadata.Link<TankerVessel, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,9 +201,9 @@ export interface StsTransfer extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DonorVesselId'
+       *   display name: 'DonorVesselImo'
        */
-      donorVesselId: $PropertyDef<'string', 'nullable', 'single'>;
+      donorVesselImo: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +231,45 @@ export interface StsTransfer extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsSanctioned'
-       */
-      isSanctioned: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'OccurredAt'
        */
       occurredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReceivingVesselId'
+       *   display name: 'OntologyVerificationState'
        */
-      receivingVesselId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TransferLocation'
+       *   display name: 'ReceivingVesselImo'
        */
-      transferLocation: $PropertyDef<'string', 'nullable', 'single'>;
+      receivingVesselImo: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TransferPositionLat'
+       */
+      transferPositionLat: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TransferPositionLon'
+       */
+      transferPositionLon: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TransferVolumeBbl'
+       */
+      transferVolumeBbl: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

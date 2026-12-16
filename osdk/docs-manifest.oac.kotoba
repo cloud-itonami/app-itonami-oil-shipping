@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-oil-shipping
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.oilshipping.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-oil-shipping")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 8503)
+    (:md/sha256 "1e089ef444c16f97a76c115f92e6f2b5fc94f7f2a3d51a8b57322bc0760da7ca"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "docs/adr/0001-unimplemented-unsuperseded-descriptor.md")
+    (:md/role :adr)
+    (:md/bytes 4879)
+    (:md/sha256 "b0346b6bfe77090686a231b645ca4b5607ddf17d734822d6d84ddf0b6858b4f3"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 25996)
+    (:md/sha256 "b652de6d3e024a17eff28566db7db0b4980781540f866c3ddbfaf4fef91556c4"))
+
+)

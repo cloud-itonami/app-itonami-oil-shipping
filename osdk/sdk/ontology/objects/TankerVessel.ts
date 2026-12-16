@@ -3,7 +3,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ShippingRoute } from './ShippingRoute.js';
 import type { StsTransfer } from './StsTransfer.js';
-import type { StraitExposure } from './StraitExposure.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,26 +20,43 @@ import type {
 
 export namespace TankerVessel {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'cargoCapacityBbl'
     | 'createdAt'
-    | 'deadweightTonnage'
+    | 'darkFleetSuspected'
+    | 'deadweightTonnes'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'flagState'
     | 'governanceStatus'
     | 'imoNumber'
-    | 'isDarkFleet'
-    | 'lastDeclaredAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
     | 'vesselName';
 
   export interface Links {
-    readonly routes: ShippingRoute.ObjectSet;
-    readonly vessels: $SingleLinkAccessor<StsTransfer>;
-    readonly vesselsRef5: $SingleLinkAccessor<StraitExposure>;
+    readonly assignedRoutes: ShippingRoute.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly stsTransfers: StsTransfer.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CargoCapacityBbl'
+     */
+    readonly cargoCapacityBbl: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -48,9 +66,15 @@ export namespace TankerVessel {
     /**
      *   property status: active
      *
-     *   display name: 'DeadweightTonnage'
+     *   display name: 'DarkFleetSuspected'
      */
-    readonly deadweightTonnage: $PropType['integer'] | undefined;
+    readonly darkFleetSuspected: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DeadweightTonnes'
+     */
+    readonly deadweightTonnes: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -72,6 +96,12 @@ export namespace TankerVessel {
     /**
      *   property status: active
      *
+     *   display name: 'FlagState'
+     */
+    readonly flagState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
@@ -84,15 +114,15 @@ export namespace TankerVessel {
     /**
      *   property status: active
      *
-     *   display name: 'IsDarkFleet'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isDarkFleet: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastDeclaredAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lastDeclaredAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +171,7 @@ export interface TankerVessel extends $ObjectTypeDefinition {
     strictProps: TankerVessel.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TankerVessel';
-    description: 'A declared oil or product tanker vessel referenced by the shipping actor descriptor. No live AIS data exists in this repository.';
+    description: 'A crude or product tanker declared by the oil-shipping actor. No live AIS or hull data exists in this repository; the object is a governance placeholder.';
     displayName: 'Tanker Vessel';
     icon: {
       type: 'blueprint';
@@ -150,20 +180,33 @@ export interface TankerVessel extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      routes: $ObjectMetadata.Link<ShippingRoute, true>;
-      vessels: $ObjectMetadata.Link<StsTransfer, false>;
-      vesselsRef5: $ObjectMetadata.Link<StraitExposure, false>;
+      assignedRoutes: $ObjectMetadata.Link<ShippingRoute, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      stsTransfers: $ObjectMetadata.Link<StsTransfer, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CargoCapacityBbl'
+       */
+      cargoCapacityBbl: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,9 +216,15 @@ export interface TankerVessel extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DeadweightTonnage'
+       *   display name: 'DarkFleetSuspected'
        */
-      deadweightTonnage: $PropertyDef<'integer', 'nullable', 'single'>;
+      darkFleetSuspected: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DeadweightTonnes'
+       */
+      deadweightTonnes: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,6 +246,12 @@ export interface TankerVessel extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FlagState'
+       */
+      flagState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
@@ -209,15 +264,15 @@ export interface TankerVessel extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsDarkFleet'
+       *   display name: 'OntologyVerificationState'
        */
-      isDarkFleet: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastDeclaredAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      lastDeclaredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
