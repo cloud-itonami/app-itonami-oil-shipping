@@ -18,25 +18,35 @@ import type {
 
 export namespace ShippingRoute {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'destinationPort'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isActive'
+    | 'ontologyVerificationState'
     | 'originPort'
+    | 'repositoryAnchorId'
     | 'riskScore'
-    | 'routeName'
-    | 'straitTransits'
+    | 'straitCount'
+    | 'transitDays'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly assignedVessels: $SingleLinkAccessor<TankerVessel>;
     readonly straitExposures: StraitExposure.ObjectSet;
-    readonly vessels: $SingleLinkAccessor<TankerVessel>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,9 +86,27 @@ export namespace ShippingRoute {
     /**
      *   property status: active
      *
+     *   display name: 'IsActive'
+     */
+    readonly isActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'OriginPort'
      */
     readonly originPort: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,15 +116,15 @@ export namespace ShippingRoute {
     /**
      *   property status: active
      *
-     *   display name: 'RouteName'
+     *   display name: 'StraitCount'
      */
-    readonly routeName: $PropType['string'] | undefined;
+    readonly straitCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StraitTransits'
+     *   display name: 'TransitDays'
      */
-    readonly straitTransits: $PropType['integer'] | undefined;
+    readonly transitDays: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +167,7 @@ export interface ShippingRoute extends $ObjectTypeDefinition {
     strictProps: ShippingRoute.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ShippingRoute';
-    description: 'A declared maritime route for oil or product transport, including strait transit segments.';
+    description: 'A declared maritime route for oil transport, including transit through strategic straits.';
     displayName: 'Shipping Route';
     icon: {
       type: 'blueprint';
@@ -148,19 +176,25 @@ export interface ShippingRoute extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      assignedVessels: $ObjectMetadata.Link<TankerVessel, false>;
       straitExposures: $ObjectMetadata.Link<StraitExposure, true>;
-      vessels: $ObjectMetadata.Link<TankerVessel, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,9 +234,27 @@ export interface ShippingRoute extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsActive'
+       */
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'OriginPort'
        */
       originPort: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +264,15 @@ export interface ShippingRoute extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RouteName'
+       *   display name: 'StraitCount'
        */
-      routeName: $PropertyDef<'string', 'nullable', 'single'>;
+      straitCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StraitTransits'
+       *   display name: 'TransitDays'
        */
-      straitTransits: $PropertyDef<'integer', 'nullable', 'single'>;
+      transitDays: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -2,7 +2,7 @@
   "actionTypes": {
     "declare-tanker-vessel": {
       "apiName": "declare-tanker-vessel",
-      "description": "Declare a new tanker vessel record in the ontology. No live AIS data is ingested; this is a descriptor-level declaration only.",
+      "description": "Registers a new tanker vessel record with IMO number, capacity, and flag state. No live vessel data is ingested; this is a governance declaration only.",
       "displayName": "Declare Tanker Vessel",
       "operations": [
         {
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "cargoCapacityBbl": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "CargoCapacityBbl",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -20,12 +38,21 @@
           "required": true,
           "typeClasses": []
         },
-        "deadweightTonnage": {
+        "darkFleetSuspected": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "DarkFleetSuspected",
+          "required": false,
+          "typeClasses": []
+        },
+        "deadweightTonnes": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "DeadweightTonnage",
+          "displayName": "DeadweightTonnes",
           "required": true,
           "typeClasses": []
         },
@@ -73,6 +100,15 @@
               }
             }
           }
+        },
+        "flagState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FlagState",
+          "required": false,
+          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -118,21 +154,21 @@
           "required": true,
           "typeClasses": []
         },
-        "isDarkFleet": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsDarkFleet",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "lastDeclaredAt": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "LastDeclaredAt",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -169,7 +205,7 @@
     },
     "evaluate-murakumo-gate": {
       "apiName": "evaluate-murakumo-gate",
-      "description": "Re-evaluate the deny-by-default gate to check whether all 7 required attestations are satisfied before allowing effects.",
+      "description": "Evaluates whether all seven required attestations are present before granting admission. Deny-by-default: no effect is emitted unless admissionGranted is true.",
       "displayName": "Evaluate Murakumo Gate",
       "operations": [
         {
@@ -178,21 +214,39 @@
         }
       ],
       "parameters": {
+        "admissionGranted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "AdmissionGranted",
+          "required": false,
+          "typeClasses": []
+        },
+        "attestationCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "AttestationCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "currentAttestations": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "CurrentAttestations",
           "required": true,
           "typeClasses": []
         },
@@ -212,6 +266,15 @@
           "description": "",
           "displayName": "EntityId",
           "required": true,
+          "typeClasses": []
+        },
+        "evaluatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EvaluatedAt",
+          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -240,6 +303,15 @@
               }
             }
           }
+        },
+        "gateId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GateId",
+          "required": true,
+          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -276,21 +348,21 @@
             }
           }
         },
-        "isGateOpen": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsGateOpen",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "lastEvaluatedAt": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "LastEvaluatedAt",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -327,7 +399,7 @@
     },
     "flag-strait-exposure": {
       "apiName": "flag-strait-exposure",
-      "description": "Create or update a strait exposure record linking a vessel to a chokepoint transit risk.",
+      "description": "Records a vessel's exposure to a strategic strait with risk level and confirmation status. Triggers Murakumo gate evaluation when exposureLevel exceeds threshold.",
       "displayName": "Flag Strait Exposure",
       "operations": [
         {
@@ -336,6 +408,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -343,6 +424,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "detectedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DetectedAt",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -434,6 +524,33 @@
             }
           }
         },
+        "isConfirmed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsConfirmed",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "straitName": {
           "dataType": {
             "type": "string"
@@ -443,12 +560,12 @@
           "required": true,
           "typeClasses": []
         },
-        "transitCount": {
+        "transitDurationHours": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "TransitCount",
+          "displayName": "TransitDurationHours",
           "required": true,
           "typeClasses": []
         },
@@ -470,12 +587,12 @@
           "required": true,
           "typeClasses": []
         },
-        "vesselId": {
+        "vesselImo": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "VesselId",
+          "displayName": "VesselImo",
           "required": true,
           "typeClasses": []
         }
@@ -485,7 +602,7 @@
     },
     "record-sts-transfer": {
       "apiName": "record-sts-transfer",
-      "description": "Record a ship-to-ship transfer event between two tankers for sanctions and dark-fleet risk tracking.",
+      "description": "Logs a ship-to-ship transfer event between two tankers with position, volume, and sanctions flagging. Used for dark-fleet risk assessment.",
       "displayName": "Record STS Transfer",
       "operations": [
         {
@@ -494,6 +611,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -503,12 +629,12 @@
           "required": true,
           "typeClasses": []
         },
-        "donorVesselId": {
+        "donorVesselImo": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "DonorVesselId",
+          "displayName": "DonorVesselImo",
           "required": true,
           "typeClasses": []
         },
@@ -592,15 +718,6 @@
             }
           }
         },
-        "isSanctioned": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsSanctioned",
-          "required": false,
-          "typeClasses": []
-        },
         "occurredAt": {
           "dataType": {
             "type": "timestamp"
@@ -610,21 +727,57 @@
           "required": false,
           "typeClasses": []
         },
-        "receivingVesselId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReceivingVesselId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "receivingVesselImo": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReceivingVesselImo",
           "required": true,
           "typeClasses": []
         },
-        "transferLocation": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TransferLocation",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "transferPositionLat": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "TransferPositionLat",
+          "required": false,
+          "typeClasses": []
+        },
+        "transferPositionLon": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "TransferPositionLon",
+          "required": false,
+          "typeClasses": []
+        },
+        "transferVolumeBbl": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "TransferVolumeBbl",
           "required": true,
           "typeClasses": []
         },
@@ -652,7 +805,7 @@
     },
     "register-actor-descriptor": {
       "apiName": "register-actor-descriptor",
-      "description": "Register or update the actor-manifest.jsonld descriptor, including successor and supersedes declarations.",
+      "description": "Registers the oil-shipping actor descriptor with DID, manifest digest, and segment declaration. No successor supersedes this actor; it is unimplemented, not retired.",
       "displayName": "Register Actor Descriptor",
       "operations": [
         {
@@ -670,6 +823,24 @@
           "required": true,
           "typeClasses": []
         },
+        "actorName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ActorName",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -679,12 +850,12 @@
           "required": true,
           "typeClasses": []
         },
-        "declaredAt": {
+        "didDocument": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "DeclaredAt",
+          "displayName": "DidDocument",
           "required": false,
           "typeClasses": []
         },
@@ -768,22 +939,49 @@
             }
           }
         },
-        "hasSuccessor": {
+        "manifestDigest": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "HasSuccessor",
+          "displayName": "ManifestDigest",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "segment": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Segment",
           "required": true,
           "typeClasses": []
         },
-        "manifestSizeBytes": {
+        "supersededBy": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ManifestSizeBytes",
-          "required": true,
+          "displayName": "SupersededBy",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -807,121 +1005,316 @@
       },
       "rid": "ri.action.register-actor-descriptor",
       "status": "ACTIVE"
+    },
+    "update-route-risk-score": {
+      "apiName": "update-route-risk-score",
+      "description": "Recalculates the composite risk score for a shipping route based on strait exposures and STS transfer history.",
+      "displayName": "Update Route Risk Score",
+      "operations": [
+        {
+          "objectTypeApiName": "ShippingRoute",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "destinationPort": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DestinationPort",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isActive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsActive",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "originPort": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OriginPort",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "riskScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "RiskScore",
+          "required": false,
+          "typeClasses": []
+        },
+        "straitCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "StraitCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "transitDays": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TransitDays",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.update-route-risk-score",
+      "status": "ACTIVE"
     }
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-oil-shipping under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ActorDescriptor": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -930,11 +1323,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "descriptors",
-          "cardinality": "ONE",
-          "displayName": "descriptors",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MurakumoGate.gate-descriptors.ActorDescriptor",
+          "apiName": "declaredGates",
+          "cardinality": "MANY",
+          "displayName": "declaredGates",
+          "linkTypeRid": "ri.ActorDescriptor.actor-declares-gate.MurakumoGate",
           "objectTypeApiName": "MurakumoGate",
           "status": "ACTIVE"
         }
@@ -943,7 +1335,7 @@
         "aliases": [],
         "apiName": "ActorDescriptor",
         "datasources": [],
-        "description": "The actor-manifest.jsonld descriptor declaring what the oil-shipping actor names, requires, and pipelines it owns.",
+        "description": "A machine-readable descriptor declaring the oil-shipping actor's identity, requirements, and pipeline. No successor supersedes this actor.",
         "displayName": "Actor Descriptor",
         "icon": {
           "color": "#2D72D2",
@@ -965,6 +1357,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "actorName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ActorName",
+            "rid": "ri.ActorDescriptor.actorName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ActorDescriptor.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -977,12 +1393,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "declaredAt": {
+          "didDocument": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "DeclaredAt",
-            "rid": "ri.ActorDescriptor.declaredAt",
+            "displayName": "DidDocument",
+            "rid": "ri.ActorDescriptor.didDocument",
             "status": {
               "type": "active"
             },
@@ -1037,24 +1453,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hasSuccessor": {
+          "manifestDigest": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "HasSuccessor",
-            "rid": "ri.ActorDescriptor.hasSuccessor",
+            "displayName": "ManifestDigest",
+            "rid": "ri.ActorDescriptor.manifestDigest",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "manifestSizeBytes": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "ManifestSizeBytes",
-            "rid": "ri.ActorDescriptor.manifestSizeBytes",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ActorDescriptor.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ActorDescriptor.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "segment": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Segment",
+            "rid": "ri.ActorDescriptor.segment",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "supersededBy": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SupersededBy",
+            "rid": "ri.ActorDescriptor.supersededBy",
             "status": {
               "type": "active"
             },
@@ -1095,7 +1547,7 @@
     "MurakumoGate": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1104,10 +1556,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "gates",
+          "apiName": "evaluatedExposures",
           "cardinality": "MANY",
-          "displayName": "gates",
-          "linkTypeRid": "ri.MurakumoGate.gate-descriptors.ActorDescriptor",
+          "displayName": "evaluatedExposures",
+          "linkTypeRid": "ri.MurakumoGate.gate-evaluates-exposure.StraitExposure",
+          "objectTypeApiName": "StraitExposure",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "declaringActor",
+          "cardinality": "ONE",
+          "displayName": "declaringActor",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ActorDescriptor.actor-declares-gate.MurakumoGate",
           "objectTypeApiName": "ActorDescriptor",
           "status": "ACTIVE"
         }
@@ -1116,7 +1577,7 @@
         "aliases": [],
         "apiName": "MurakumoGate",
         "datasources": [],
-        "description": "The deny-by-default attestation gate defined in src/oil_shipping/murakumo.kotoba. Requires 7 attestations before any effect is emitted.",
+        "description": "A deny-by-default governance gate requiring seven attestations before any effect is emitted. No successor actor has declared supersession for oil-shipping.",
         "displayName": "Murakumo Gate",
         "icon": {
           "color": "#2D72D2",
@@ -1126,24 +1587,48 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "admissionGranted": {
             "dataType": {
-              "type": "timestamp"
+              "type": "boolean"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.MurakumoGate.createdAt",
+            "displayName": "AdmissionGranted",
+            "rid": "ri.MurakumoGate.admissionGranted",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "currentAttestations": {
+          "attestationCount": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "CurrentAttestations",
-            "rid": "ri.MurakumoGate.currentAttestations",
+            "displayName": "AttestationCount",
+            "rid": "ri.MurakumoGate.attestationCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MurakumoGate.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.MurakumoGate.createdAt",
             "status": {
               "type": "active"
             },
@@ -1174,12 +1659,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "evaluatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EvaluatedAt",
+            "rid": "ri.MurakumoGate.evaluatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ExecutionMode",
             "rid": "ri.MurakumoGate.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "gateId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GateId",
+            "rid": "ri.MurakumoGate.gateId",
             "status": {
               "type": "active"
             },
@@ -1198,24 +1707,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isGateOpen": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsGateOpen",
-            "rid": "ri.MurakumoGate.isGateOpen",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MurakumoGate.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastEvaluatedAt": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastEvaluatedAt",
-            "rid": "ri.MurakumoGate.lastEvaluatedAt",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MurakumoGate.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1268,7 +1777,7 @@
     "ShippingRoute": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1277,11 +1786,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "vessels",
+          "apiName": "assignedVessels",
           "cardinality": "ONE",
-          "displayName": "vessels",
+          "displayName": "assignedVessels",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.TankerVessel.vessel-routes.ShippingRoute",
+          "linkTypeRid": "ri.TankerVessel.vessel-assigned-to-route.ShippingRoute",
           "objectTypeApiName": "TankerVessel",
           "status": "ACTIVE"
         },
@@ -1289,7 +1798,7 @@
           "apiName": "straitExposures",
           "cardinality": "MANY",
           "displayName": "straitExposures",
-          "linkTypeRid": "ri.ShippingRoute.route-strait-exposures.StraitExposure",
+          "linkTypeRid": "ri.ShippingRoute.route-has-strait-exposure.StraitExposure",
           "objectTypeApiName": "StraitExposure",
           "status": "ACTIVE"
         }
@@ -1298,7 +1807,7 @@
         "aliases": [],
         "apiName": "ShippingRoute",
         "datasources": [],
-        "description": "A declared maritime route for oil or product transport, including strait transit segments.",
+        "description": "A declared maritime route for oil transport, including transit through strategic straits.",
         "displayName": "Shipping Route",
         "icon": {
           "color": "#2D72D2",
@@ -1308,6 +1817,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ShippingRoute.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1380,12 +1901,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsActive",
+            "rid": "ri.ShippingRoute.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ShippingRoute.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "originPort": {
             "dataType": {
               "type": "string"
             },
             "displayName": "OriginPort",
             "rid": "ri.ShippingRoute.originPort",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ShippingRoute.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1404,24 +1961,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "routeName": {
+          "straitCount": {
             "dataType": {
-              "type": "string"
+              "type": "integer"
             },
-            "displayName": "RouteName",
-            "rid": "ri.ShippingRoute.routeName",
+            "displayName": "StraitCount",
+            "rid": "ri.ShippingRoute.straitCount",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "straitTransits": {
+          "transitDays": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "StraitTransits",
-            "rid": "ri.ShippingRoute.straitTransits",
+            "displayName": "TransitDays",
+            "rid": "ri.ShippingRoute.transitDays",
             "status": {
               "type": "active"
             },
@@ -1462,7 +2019,7 @@
     "StraitExposure": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1471,20 +2028,21 @@
       },
       "linkTypes": [
         {
-          "apiName": "routes",
+          "apiName": "parentRoute",
           "cardinality": "ONE",
-          "displayName": "routes",
+          "displayName": "parentRoute",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ShippingRoute.route-strait-exposures.StraitExposure",
+          "linkTypeRid": "ri.ShippingRoute.route-has-strait-exposure.StraitExposure",
           "objectTypeApiName": "ShippingRoute",
           "status": "ACTIVE"
         },
         {
-          "apiName": "exposures",
-          "cardinality": "MANY",
-          "displayName": "exposures",
-          "linkTypeRid": "ri.StraitExposure.exposure-vessels.TankerVessel",
-          "objectTypeApiName": "TankerVessel",
+          "apiName": "evaluatingGate",
+          "cardinality": "ONE",
+          "displayName": "evaluatingGate",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.MurakumoGate.gate-evaluates-exposure.StraitExposure",
+          "objectTypeApiName": "MurakumoGate",
           "status": "ACTIVE"
         }
       ],
@@ -1492,8 +2050,8 @@
         "aliases": [],
         "apiName": "StraitExposure",
         "datasources": [],
-        "description": "A record of a vessel's exposure to a specific strait chokepoint, used for risk aggregation.",
-        "displayName": "Strait Exposure",
+        "description": "A record of a vessel's exposure to a strategic strait, used to evaluate chokepoint risk and Murakumo gate admission.",
+        "displayName": "Strait Exposure Record",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1502,12 +2060,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.StraitExposure.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.StraitExposure.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "detectedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DetectedAt",
+            "rid": "ri.StraitExposure.detectedAt",
             "status": {
               "type": "active"
             },
@@ -1574,6 +2156,42 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isConfirmed": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsConfirmed",
+            "rid": "ri.StraitExposure.isConfirmed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.StraitExposure.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.StraitExposure.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "straitName": {
             "dataType": {
               "type": "string"
@@ -1586,12 +2204,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "transitCount": {
+          "transitDurationHours": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "TransitCount",
-            "rid": "ri.StraitExposure.transitCount",
+            "displayName": "TransitDurationHours",
+            "rid": "ri.StraitExposure.transitDurationHours",
             "status": {
               "type": "active"
             },
@@ -1622,12 +2240,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "vesselId": {
+          "vesselImo": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "VesselId",
-            "rid": "ri.StraitExposure.vesselId",
+            "displayName": "VesselImo",
+            "rid": "ri.StraitExposure.vesselImo",
             "status": {
               "type": "active"
             },
@@ -1644,7 +2262,7 @@
     "StsTransfer": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1653,10 +2271,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "transfers",
-          "cardinality": "MANY",
-          "displayName": "transfers",
-          "linkTypeRid": "ri.StsTransfer.sts-transfer-vessels.TankerVessel",
+          "apiName": "participatingVessel",
+          "cardinality": "ONE",
+          "displayName": "participatingVessel",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.TankerVessel.vessel-participated-in-transfer.StsTransfer",
           "objectTypeApiName": "TankerVessel",
           "status": "ACTIVE"
         }
@@ -1665,8 +2284,8 @@
         "aliases": [],
         "apiName": "StsTransfer",
         "datasources": [],
-        "description": "A ship-to-ship transfer event between tankers, relevant to sanctions and dark-fleet risk assessment.",
-        "displayName": "STS Transfer",
+        "description": "A record of a ship-to-ship (STS) transfer event between two tankers, used for dark-fleet and sanctions risk assessment.",
+        "displayName": "Ship-to-Ship Transfer",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1675,6 +2294,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.StsTransfer.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1687,12 +2318,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "donorVesselId": {
+          "donorVesselImo": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DonorVesselId",
-            "rid": "ri.StsTransfer.donorVesselId",
+            "displayName": "DonorVesselImo",
+            "rid": "ri.StsTransfer.donorVesselImo",
             "status": {
               "type": "active"
             },
@@ -1747,18 +2378,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isSanctioned": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsSanctioned",
-            "rid": "ri.StsTransfer.isSanctioned",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "occurredAt": {
             "dataType": {
               "type": "timestamp"
@@ -1771,24 +2390,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "receivingVesselId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReceivingVesselId",
-            "rid": "ri.StsTransfer.receivingVesselId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.StsTransfer.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "transferLocation": {
+          "receivingVesselImo": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TransferLocation",
-            "rid": "ri.StsTransfer.transferLocation",
+            "displayName": "ReceivingVesselImo",
+            "rid": "ri.StsTransfer.receivingVesselImo",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.StsTransfer.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "transferPositionLat": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "TransferPositionLat",
+            "rid": "ri.StsTransfer.transferPositionLat",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "transferPositionLon": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "TransferPositionLon",
+            "rid": "ri.StsTransfer.transferPositionLon",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "transferVolumeBbl": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "TransferVolumeBbl",
+            "rid": "ri.StsTransfer.transferVolumeBbl",
             "status": {
               "type": "active"
             },
@@ -1829,7 +2496,7 @@
     "TankerVessel": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1838,29 +2505,37 @@
       },
       "linkTypes": [
         {
-          "apiName": "routes",
+          "apiName": "assignedRoutes",
           "cardinality": "MANY",
-          "displayName": "routes",
-          "linkTypeRid": "ri.TankerVessel.vessel-routes.ShippingRoute",
+          "displayName": "assignedRoutes",
+          "linkTypeRid": "ri.TankerVessel.vessel-assigned-to-route.ShippingRoute",
           "objectTypeApiName": "ShippingRoute",
           "status": "ACTIVE"
         },
         {
-          "apiName": "vessels",
-          "cardinality": "ONE",
-          "displayName": "vessels",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.StsTransfer.sts-transfer-vessels.TankerVessel",
+          "apiName": "stsTransfers",
+          "cardinality": "MANY",
+          "displayName": "stsTransfers",
+          "linkTypeRid": "ri.TankerVessel.vessel-participated-in-transfer.StsTransfer",
           "objectTypeApiName": "StsTransfer",
           "status": "ACTIVE"
         },
         {
-          "apiName": "vesselsRef5",
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "vesselsRef5",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.StraitExposure.exposure-vessels.TankerVessel",
-          "objectTypeApiName": "StraitExposure",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.oil-shipping-to-repository-anchor.TankerVessel",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.oil-shipping-to-canonical-parent.TankerVessel",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1868,7 +2543,7 @@
         "aliases": [],
         "apiName": "TankerVessel",
         "datasources": [],
-        "description": "A declared oil or product tanker vessel referenced by the shipping actor descriptor. No live AIS data exists in this repository.",
+        "description": "A crude or product tanker declared by the oil-shipping actor. No live AIS or hull data exists in this repository; the object is a governance placeholder.",
         "displayName": "Tanker Vessel",
         "icon": {
           "color": "#2D72D2",
@@ -1878,6 +2553,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TankerVessel.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cargoCapacityBbl": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "CargoCapacityBbl",
+            "rid": "ri.TankerVessel.cargoCapacityBbl",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1890,12 +2589,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "deadweightTonnage": {
+          "darkFleetSuspected": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "DarkFleetSuspected",
+            "rid": "ri.TankerVessel.darkFleetSuspected",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "deadweightTonnes": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "DeadweightTonnage",
-            "rid": "ri.TankerVessel.deadweightTonnage",
+            "displayName": "DeadweightTonnes",
+            "rid": "ri.TankerVessel.deadweightTonnes",
             "status": {
               "type": "active"
             },
@@ -1938,6 +2649,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "flagState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FlagState",
+            "rid": "ri.TankerVessel.flagState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1962,24 +2685,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isDarkFleet": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsDarkFleet",
-            "rid": "ri.TankerVessel.isDarkFleet",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TankerVessel.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastDeclaredAt": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastDeclaredAt",
-            "rid": "ri.TankerVessel.lastDeclaredAt",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TankerVessel.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2028,54 +2751,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "oilShippingGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "oilShippingGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.oil-shipping-to-repository-anchor.TankerVessel",
+          "objectTypeApiName": "TankerVessel",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "oilShippingDomainItems",
+          "cardinality": "MANY",
+          "displayName": "oilShippingDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.oil-shipping-to-canonical-parent.TankerVessel",
+          "objectTypeApiName": "TankerVessel",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiOilShipping",
-    "description": "Domain ontology for declaring oil and product tanker routes, STS transfers, strait exposure, and dark-fleet risk within the Itonami actor framework, governed by a deny-by-default Murakumo gate.",
+    "description": "Declares tanker vessels, shipping routes, STS transfers, strait exposure records, Murakumo gate evaluations, and actor descriptors for the oil-shipping segment actor, with deny-by-default governance a",
     "displayName": "Itonami Oil Shipping Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-oil-shipping-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

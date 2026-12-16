@@ -11,14 +11,20 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordStsTransfer {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    donorVesselId: {
-      displayName: 'DonorVesselId';
+    donorVesselImo: {
+      displayName: 'DonorVesselImo';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -47,29 +53,47 @@ export namespace recordStsTransfer {
       nullable: false;
       type: 'string';
     };
-    isSanctioned: {
-      displayName: 'IsSanctioned';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
     occurredAt: {
       displayName: 'OccurredAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    receivingVesselId: {
-      displayName: 'ReceivingVesselId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    receivingVesselImo: {
+      displayName: 'ReceivingVesselImo';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    transferLocation: {
-      displayName: 'TransferLocation';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    transferPositionLat: {
+      displayName: 'TransferPositionLat';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
+    transferPositionLon: {
+      displayName: 'TransferPositionLon';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
+    transferVolumeBbl: {
+      displayName: 'TransferVolumeBbl';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,12 +110,14 @@ export namespace recordStsTransfer {
   };
 
   /**
-   * Record a ship-to-ship transfer event between two tankers for sanctions and dark-fleet risk tracking.
+   * Logs a ship-to-ship transfer event between two tankers with position, volume, and sanctions flagging. Used for dark-fleet risk assessment.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly donorVesselId: ActionParam.PrimitiveType<'string'>;
+    readonly donorVesselImo: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -101,13 +127,19 @@ export namespace recordStsTransfer {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isSanctioned?: ActionParam.PrimitiveType<'boolean'> | null;
-
     readonly occurredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly receivingVesselId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly transferLocation: ActionParam.PrimitiveType<'string'>;
+    readonly receivingVesselImo: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly transferPositionLat?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly transferPositionLon?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly transferVolumeBbl: ActionParam.PrimitiveType<'double'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace recordStsTransfer {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record a ship-to-ship transfer event between two tankers for sanctions and dark-fleet risk tracking.
+     * Logs a ship-to-ship transfer event between two tankers with position, volume, and sanctions flagging. Used for dark-fleet risk assessment.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordStsTransfer.Params,
@@ -132,29 +164,33 @@ export namespace recordStsTransfer {
 }
 
 /**
- * Record a ship-to-ship transfer event between two tankers for sanctions and dark-fleet risk tracking.
+ * Logs a ship-to-ship transfer event between two tankers with position, volume, and sanctions flagging. Used for dark-fleet risk assessment.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} donorVesselId
+ * @param {ActionParam.PrimitiveType<"string">} donorVesselImo
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isSanctioned]
  * @param {ActionParam.PrimitiveType<"timestamp">} [occurredAt]
- * @param {ActionParam.PrimitiveType<"string">} receivingVesselId
- * @param {ActionParam.PrimitiveType<"string">} transferLocation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} receivingVesselImo
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} [transferPositionLat]
+ * @param {ActionParam.PrimitiveType<"double">} [transferPositionLon]
+ * @param {ActionParam.PrimitiveType<"double">} transferVolumeBbl
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface recordStsTransfer extends ActionDefinition<recordStsTransfer.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordStsTransfer';
-    description: 'Record a ship-to-ship transfer event between two tankers for sanctions and dark-fleet risk tracking.';
+    description: 'Logs a ship-to-ship transfer event between two tankers with position, volume, and sanctions flagging. Used for dark-fleet risk assessment.';
     displayName: 'Record STS Transfer';
     modifiedEntities: {
       StsTransfer: {

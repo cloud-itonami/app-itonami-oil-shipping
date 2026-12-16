@@ -3,8 +3,30 @@ export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami
 export const ONTOLOGY_NAMESPACE = "cloud.itonami.oilshipping" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiOilShipping" as const;
 export const ONTOLOGY_DISPLAY_NAME = "Itonami Oil Shipping Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Domain ontology for declaring oil and product tanker routes, STS transfers, strait exposure, and dark-fleet risk within the Itonami actor framework, governed by a deny-by-default Murakumo gate." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
+export const ONTOLOGY_SUMMARY = "Declares tanker vessels, shipping routes, STS transfers, strait exposure records, Murakumo gate evaluations, and actor descriptors for the oil-shipping segment actor, with deny-by-default governance a" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "oilShippingToRepositoryAnchor",
+    "fromObject": "TankerVessel",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "oilShippingToCanonicalParent",
+    "fromObject": "TankerVessel",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 3 as const;
 export const SDK_PACKAGE_NAME = "@itonami/oil-shipping-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
@@ -33,16 +55,20 @@ export const ACTION_BINDINGS = {
     "objectType": "MurakumoGate",
     "primaryKey": "entityId"
   },
-  "record-sts-transfer": {
-    "objectType": "StsTransfer",
-    "primaryKey": "entityId"
-  },
   "flag-strait-exposure": {
     "objectType": "StraitExposure",
     "primaryKey": "entityId"
   },
+  "record-sts-transfer": {
+    "objectType": "StsTransfer",
+    "primaryKey": "entityId"
+  },
   "register-actor-descriptor": {
     "objectType": "ActorDescriptor",
+    "primaryKey": "entityId"
+  },
+  "update-route-risk-score": {
+    "objectType": "ShippingRoute",
     "primaryKey": "entityId"
   }
 } as const;

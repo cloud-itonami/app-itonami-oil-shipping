@@ -18,19 +18,24 @@ import type {
 export namespace ActorDescriptor {
   export type PropertyKeys =
     | 'actorId'
+    | 'actorName'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'declaredAt'
+    | 'didDocument'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hasSuccessor'
-    | 'manifestSizeBytes'
+    | 'manifestDigest'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'segment'
+    | 'supersededBy'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly descriptors: $SingleLinkAccessor<MurakumoGate>;
+    readonly declaredGates: MurakumoGate.ObjectSet;
   }
 
   export interface Props {
@@ -43,15 +48,27 @@ export namespace ActorDescriptor {
     /**
      *   property status: active
      *
+     *   display name: 'ActorName'
+     */
+    readonly actorName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DeclaredAt'
+     *   display name: 'DidDocument'
      */
-    readonly declaredAt: $PropType['timestamp'] | undefined;
+    readonly didDocument: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +96,33 @@ export namespace ActorDescriptor {
     /**
      *   property status: active
      *
-     *   display name: 'HasSuccessor'
+     *   display name: 'ManifestDigest'
      */
-    readonly hasSuccessor: $PropType['boolean'] | undefined;
+    readonly manifestDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ManifestSizeBytes'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly manifestSizeBytes: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Segment'
+     */
+    readonly segment: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SupersededBy'
+     */
+    readonly supersededBy: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +165,7 @@ export interface ActorDescriptor extends $ObjectTypeDefinition {
     strictProps: ActorDescriptor.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ActorDescriptor';
-    description: 'The actor-manifest.jsonld descriptor declaring what the oil-shipping actor names, requires, and pipelines it owns.';
+    description: "A machine-readable descriptor declaring the oil-shipping actor's identity, requirements, and pipeline. No successor supersedes this actor.";
     displayName: 'Actor Descriptor';
     icon: {
       type: 'blueprint';
@@ -139,13 +174,13 @@ export interface ActorDescriptor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      descriptors: $ObjectMetadata.Link<MurakumoGate, false>;
+      declaredGates: $ObjectMetadata.Link<MurakumoGate, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -160,15 +195,27 @@ export interface ActorDescriptor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ActorName'
+       */
+      actorName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DeclaredAt'
+       *   display name: 'DidDocument'
        */
-      declaredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      didDocument: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +243,33 @@ export interface ActorDescriptor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HasSuccessor'
+       *   display name: 'ManifestDigest'
        */
-      hasSuccessor: $PropertyDef<'boolean', 'nullable', 'single'>;
+      manifestDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ManifestSizeBytes'
+       *   display name: 'OntologyVerificationState'
        */
-      manifestSizeBytes: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Segment'
+       */
+      segment: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SupersededBy'
+       */
+      supersededBy: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

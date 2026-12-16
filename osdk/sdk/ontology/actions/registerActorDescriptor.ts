@@ -17,17 +17,29 @@ export namespace registerActorDescriptor {
       nullable: false;
       type: 'string';
     };
+    actorName: {
+      displayName: 'ActorName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    declaredAt: {
-      displayName: 'DeclaredAt';
+    didDocument: {
+      displayName: 'DidDocument';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,17 +65,35 @@ export namespace registerActorDescriptor {
       nullable: false;
       type: 'string';
     };
-    hasSuccessor: {
-      displayName: 'HasSuccessor';
+    manifestDigest: {
+      displayName: 'ManifestDigest';
       multiplicity: false;
-      nullable: false;
-      type: 'boolean';
+      nullable: true;
+      type: 'string';
     };
-    manifestSizeBytes: {
-      displayName: 'ManifestSizeBytes';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    segment: {
+      displayName: 'Segment';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'string';
+    };
+    supersededBy: {
+      displayName: 'SupersededBy';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,14 +110,18 @@ export namespace registerActorDescriptor {
   };
 
   /**
-   * Register or update the actor-manifest.jsonld descriptor, including successor and supersedes declarations.
+   * Registers the oil-shipping actor descriptor with DID, manifest digest, and segment declaration. No successor supersedes this actor; it is unimplemented, not retired.
    */
   export interface Params {
     readonly actorId: ActionParam.PrimitiveType<'string'>;
 
+    readonly actorName: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly declaredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly didDocument?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -97,9 +131,15 @@ export namespace registerActorDescriptor {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hasSuccessor: ActionParam.PrimitiveType<'boolean'>;
+    readonly manifestDigest?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly manifestSizeBytes: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly segment: ActionParam.PrimitiveType<'string'>;
+
+    readonly supersededBy?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +149,7 @@ export namespace registerActorDescriptor {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register or update the actor-manifest.jsonld descriptor, including successor and supersedes declarations.
+     * Registers the oil-shipping actor descriptor with DID, manifest digest, and segment declaration. No successor supersedes this actor; it is unimplemented, not retired.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerActorDescriptor.Params,
@@ -124,28 +164,33 @@ export namespace registerActorDescriptor {
 }
 
 /**
- * Register or update the actor-manifest.jsonld descriptor, including successor and supersedes declarations.
+ * Registers the oil-shipping actor descriptor with DID, manifest digest, and segment declaration. No successor supersedes this actor; it is unimplemented, not retired.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} actorId
+ * @param {ActionParam.PrimitiveType<"string">} actorName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} [declaredAt]
+ * @param {ActionParam.PrimitiveType<"string">} [didDocument]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} hasSuccessor
- * @param {ActionParam.PrimitiveType<"integer">} manifestSizeBytes
+ * @param {ActionParam.PrimitiveType<"string">} [manifestDigest]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} segment
+ * @param {ActionParam.PrimitiveType<"string">} [supersededBy]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerActorDescriptor extends ActionDefinition<registerActorDescriptor.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerActorDescriptor';
-    description: 'Register or update the actor-manifest.jsonld descriptor, including successor and supersedes declarations.';
+    description: 'Registers the oil-shipping actor descriptor with DID, manifest digest, and segment declaration. No successor supersedes this actor; it is unimplemented, not retired.';
     displayName: 'Register Actor Descriptor';
     modifiedEntities: {
       ActorDescriptor: {
